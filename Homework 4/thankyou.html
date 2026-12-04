@@ -1,13 +1,13 @@
+<!DOCTYPE html>
 <!--
 Program name: thankyou.html
 Author: Rana Bitar
 Date created: 09/29/2026
-Date last edited: 09/30/2026
-Version: 1.0
-Description: Thank-you page displayed after a patient submits the Maré Skin registration form.
+Date last edited: 12/03/2026
+Version: 2.0
+Description: Thank-you page displayed after patient form validation and submission.
 -->
 
-<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,14 +19,18 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
     <title>Maré Skin | Thank You</title>
 
-   <link rel="stylesheet" href="patient-form.css">
+    <link rel="stylesheet" href="patient-form.css">
+
+    <script src="thankyou.js" defer></script>
 
 </head>
 
 
 <body class="thank-you-page">
 
+
     <!-- TOP SECTION / BANNER -->
+
     <div id="top-banner">
 
         <div class="brand-area">
@@ -40,7 +44,9 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
                 <h1>Maré Skin</h1>
 
                 <p class="tagline">
+
                     Dermatology & Skin Care
+
                 </p>
 
             </div>
@@ -50,7 +56,13 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
         <div class="date-area">
 
-    <p>Today's Date: <span id="today"></span></p>
+            <p>
+
+                Today's Date & Time:
+
+                <span id="today"></span>
+
+            </p>
 
         </div>
 
@@ -58,34 +70,47 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
 
     <!-- MAIN SECTION -->
+
     <div id="main-content">
 
         <h2>
+
             Thank You for Your Submission
+
         </h2>
 
 
         <p class="intro">
-            Thank you for registering with Maré Skin.
-            Your patient information has been submitted successfully.
+
+            Thank you for completing the Maré Skin
+            patient registration form.
+
+            Your form has passed validation.
+
         </p>
 
 
         <div class="thank-you-message">
 
             <p>
+
                 We appreciate you choosing Maré Skin
                 for your dermatology and skin care needs.
+
             </p>
 
             <p>
-                Our team will review your information
-                and contact you if additional information
-                is needed.
+
+                This completes the patient registration
+                demonstration.
+
             </p>
 
-            <a href="patient-form.html" class="submit-button">
+            <a href="patient-form.html"
+               class="submit-button">
+
                 Return to Patient Form
+
             </a>
 
         </div>
@@ -94,17 +119,23 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
 
     <!-- BOTTOM SECTION / FOOTER -->
+
     <div id="footer">
 
         <div>
 
             <h3>
+
                 Maré Skin Dermatology
+
             </h3>
 
             <p>
+
                 PO BOX 18881<br>
+
                 Sugar Land, TX 77496
+
             </p>
 
         </div>
@@ -126,7 +157,8 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
         <div class="footer-links">
 
             <a href="https://www.facebook.com/"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
 
                 Facebook
 
@@ -134,7 +166,8 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
 
             <a href="https://www.instagram.com/"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
 
                 Instagram
 
@@ -142,7 +175,8 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
 
 
             <a href="https://www.twitter.com/"
-               target="_blank">
+               target="_blank"
+               rel="noopener noreferrer">
 
                 X / Twitter
 
@@ -151,11 +185,7 @@ Description: Thank-you page displayed after a patient submits the Maré Skin reg
         </div>
 
     </div>
-  
-   <script>
-        document.getElementById("today").innerHTML = new Date().toLocaleDateString();
-    </script>
-  
+
 </body>
 
 </html>
