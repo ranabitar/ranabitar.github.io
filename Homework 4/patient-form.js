@@ -46,7 +46,166 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Update the clock every second
     setInterval(updateDateTime, 1000);
 
-/ DATE OF BIRTH LIMITS
+                          
+                          <!-- SESSION TIMEOUT AND COUNTDOWN TIMER -->
+
+// Set session duration to 10 minutes
+const sessionDuration = 10 * 60 * 1000;
+
+// Set the session expiration time
+let sessionEnd = Date.now() + sessionDuration;
+
+// Track whether the warning has appeared
+let warningShown = false;
+
+const countdown = document.getElementById("countdown");
+
+const timeoutModal = document.getElementById("timeoutModal");
+
+const continueSession = document.getElementById("continueSession");
+
+
+// Update the countdown timer
+function updateCountdown() {
+
+    const timeRemaining = Math.max(
+        0,
+        Math.ceil((sessionEnd - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(timeRemaining / 60);
+
+    const seconds = timeRemaining % 60;
+
+    // Display minutes and seconds
+    countdown.textContent =
+
+        String(minutes).padStart(2, "0") +
+
+        ":" +
+
+        String(seconds).padStart(2, "0");
+
+
+    // Warn the user when one minute remains
+    if (timeRemaining <= 60 && timeRemaining > 0) {
+
+        countdown.classList.add("warning");
+
+        if (!warningShown) {
+
+            timeoutModal.hidden = false;
+
+            warningShown = true;
+
+        }
+
+    }
+
+
+    // Reset the form when time expires
+    if (timeRemaining <= 0) {
+
+        timeoutModal.hidden = true;
+
+        document.getElementById("patientForm").reset();
+
+        alert(
+            "Your session has expired. " +
+            "Your form has been cleared. " +
+            "Please start again."
+        );
+
+        restartSession();
+
+    }
+
+}
+
+
+// Restart the session
+function restartSession() {
+
+    sessionEnd = Date.now() + sessionDuration;
+
+    warningShown = false;
+
+    timeoutModal.hidden = true;
+
+    countdown.classList.remove("warning");
+
+    updateCountdown();
+
+}
+
+
+// Allow the user to continue their session
+continueSession.addEventListener("click", function () {
+
+    restartSession();
+
+});
+
+
+// Display the countdown immediately
+updateCountdown();
+
+
+// Update countdown every second
+setInterval(updateCountdown, 1000);
+
+
+<!-- DYNAMIC SKINCARE CONTENT -->
+
+const skinTips = [
+
+    "Remember to apply sunscreen daily to protect your skin.",
+
+    "Use a gentle facial cleanser to avoid irritating your skin.",
+
+    "Apply moisturizer regularly to help maintain your skin barrier.",
+
+    "Choose skincare products that are suitable for your skin type.",
+
+    "Avoid picking at acne to reduce the risk of scarring.",
+
+    "Remember to schedule regular skin examinations with your dermatologist.",
+
+    "Remove your makeup before going to bed.",
+
+    "Use a broad-spectrum sunscreen with SPF 30 or higher."
+
+];
+
+let tipIndex = 0;
+
+
+// Change the displayed skincare tip
+function updateSkinTip() {
+
+    document.getElementById("skinTip").textContent =
+        skinTips[tipIndex];
+
+    tipIndex++;
+
+    // Return to the first tip after the last tip
+    if (tipIndex >= skinTips.length) {
+
+        tipIndex = 0;
+
+    }
+
+}
+
+
+// Display the first tip immediately
+updateSkinTip();
+
+
+// Change the tip every 15 seconds
+setInterval(updateSkinTip, 15000);
+
+<!--DATE OF BIRTH LIMITS -->
 
     const today = new Date();
 
