@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 / LOCAL STORAGE
 
     // Only basic non-medical information is saved.
-    // Passwords, patient IDs, health information,
+    // Passwords, ssn, health information,
     // dates of birth, and contact details are excluded.
 
     const storageFields = [
@@ -556,7 +556,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return "";
 
 
-            // PATIENT ID
+            // SOCIAL SECURITY NUMBER (SSN)
 
             case "ssn":
 
@@ -1043,7 +1043,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
 
-            // Automatically format patient ID
+            // Automatically format Social Security Number
 
             if (id === "ssn") {
 
