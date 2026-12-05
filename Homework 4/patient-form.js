@@ -556,7 +556,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return "";
 
 
-            // SOCIAL SECURITY NUMBER (SSN)
+            // SSN
 
             case "ssn":
 
