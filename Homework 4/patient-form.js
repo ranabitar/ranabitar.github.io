@@ -2,10 +2,11 @@
 Program name: patient-form.js
 Author: Rana Bitar
 Date created: 10/22/2026
-Date last edited: 12/03/2026
-Version: 2.0
+Date last edited: 12/04/2026
+Version: 3.0
 Description: JavaScript functions for Maré Skin patient registration,
-including validation, Fetch API, cookies, local storage, and dynamic time.
+including validation, Fetch API, cookies, local storage, dynamic time,
+session timeout, countdown timer, and dynamic skincare content.
 */
 
 "use strict";
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const expirationTime = expirationHours * 60 * 60 * 1000;
 
 
- / TIME-BASED EVENT
+    // TIME-BASED EVENT
 
     function updateDateTime() {
 
@@ -41,177 +42,182 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // Display the date and time immediately
+
     updateDateTime();
 
     // Update the clock every second
+
     setInterval(updateDateTime, 1000);
 
-                          
-                          <!-- SESSION TIMEOUT AND COUNTDOWN TIMER -->
 
-// Set session duration to 10 minutes
-const sessionDuration = 10 * 60 * 1000;
+    // SESSION TIMEOUT AND COUNTDOWN TIMER
 
-// Set the session expiration time
-let sessionEnd = Date.now() + sessionDuration;
+    // Set session duration to 10 minutes
 
-// Track whether the warning has appeared
-let warningShown = false;
+    const sessionDuration = 10 * 60 * 1000;
 
-const countdown = document.getElementById("countdown");
+    // Set the session expiration time
 
-const timeoutModal = document.getElementById("timeoutModal");
+    let sessionEnd = Date.now() + sessionDuration;
 
-const continueSession = document.getElementById("continueSession");
+    // Track whether the warning has appeared
 
+    let warningShown = false;
 
-// Update the countdown timer
-function updateCountdown() {
+    const countdown = byId("countdown");
 
-    const timeRemaining = Math.max(
-        0,
-        Math.ceil((sessionEnd - Date.now()) / 1000)
-    );
+    const timeoutModal = byId("timeoutModal");
 
-    const minutes = Math.floor(timeRemaining / 60);
-
-    const seconds = timeRemaining % 60;
-
-    // Display minutes and seconds
-    countdown.textContent =
-
-        String(minutes).padStart(2, "0") +
-
-        ":" +
-
-        String(seconds).padStart(2, "0");
+    const continueSession = byId("continueSession");
 
 
-    // Warn the user when one minute remains
-    if (timeRemaining <= 60 && timeRemaining > 0) {
+    // Update the countdown timer
 
-        countdown.classList.add("warning");
+    function updateCountdown() {
 
-        if (!warningShown) {
+        const timeRemaining = Math.max(
+            0,
+            Math.ceil((sessionEnd - Date.now()) / 1000)
+        );
 
-            timeoutModal.hidden = false;
+        const minutes = Math.floor(timeRemaining / 60);
 
-            warningShown = true;
+        const seconds = timeRemaining % 60;
+
+        // Display minutes and seconds
+
+        countdown.textContent =
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+
+
+        // Warn the user when one minute remains
+
+        if (timeRemaining <= 60 && timeRemaining > 0) {
+
+            countdown.classList.add("warning");
+
+            if (!warningShown) {
+
+                timeoutModal.hidden = false;
+
+                warningShown = true;
+
+            }
+
+        }
+
+
+        // Reset the form when time expires
+
+        if (timeRemaining <= 0) {
+
+            timeoutModal.hidden = true;
+
+            form.reset();
+
+            alert(
+                "Your session has expired. " +
+                "Your form has been cleared. " +
+                "Please start again."
+            );
+
+            restartSession();
 
         }
 
     }
 
 
-    // Reset the form when time expires
-    if (timeRemaining <= 0) {
+    // Restart the session
+
+    function restartSession() {
+
+        sessionEnd = Date.now() + sessionDuration;
+
+        warningShown = false;
 
         timeoutModal.hidden = true;
 
-        document.getElementById("patientForm").reset();
+        countdown.classList.remove("warning");
 
-        alert(
-            "Your session has expired. " +
-            "Your form has been cleared. " +
-            "Please start again."
-        );
+        updateCountdown();
+
+    }
+
+
+    // Allow the user to continue their session
+
+    continueSession.addEventListener("click", function () {
 
         restartSession();
 
-    }
-
-}
+    });
 
 
-// Restart the session
-function restartSession() {
+    // DYNAMIC SKINCARE CONTENT
 
-    sessionEnd = Date.now() + sessionDuration;
+    const skinTips = [
 
-    warningShown = false;
+        "Remember to apply sunscreen daily to protect your skin.",
 
-    timeoutModal.hidden = true;
+        "Use a gentle facial cleanser to avoid irritating your skin.",
 
-    countdown.classList.remove("warning");
+        "Apply moisturizer regularly to help maintain your skin barrier.",
 
-    updateCountdown();
+        "Choose skincare products that are suitable for your skin type.",
 
-}
+        "Avoid picking at acne to reduce the risk of scarring.",
 
+        "Remember to schedule regular skin examinations with your dermatologist.",
 
-// Allow the user to continue their session
-continueSession.addEventListener("click", function () {
+        "Remove your makeup before going to bed.",
 
-    restartSession();
+        "Use a broad-spectrum sunscreen with SPF 30 or higher."
 
-});
+    ];
 
-
-// Display the countdown immediately
-updateCountdown();
+    let tipIndex = 0;
 
 
-// Update countdown every second
-setInterval(updateCountdown, 1000);
+    // Change the displayed skincare tip
 
+    function updateSkinTip() {
 
-<!-- DYNAMIC SKINCARE CONTENT -->
+        byId("skinTip").textContent =
+            skinTips[tipIndex];
 
-const skinTips = [
+        tipIndex++;
 
-    "Remember to apply sunscreen daily to protect your skin.",
+        // Return to the first tip after the last tip
 
-    "Use a gentle facial cleanser to avoid irritating your skin.",
+        if (tipIndex >= skinTips.length) {
 
-    "Apply moisturizer regularly to help maintain your skin barrier.",
+            tipIndex = 0;
 
-    "Choose skincare products that are suitable for your skin type.",
-
-    "Avoid picking at acne to reduce the risk of scarring.",
-
-    "Remember to schedule regular skin examinations with your dermatologist.",
-
-    "Remove your makeup before going to bed.",
-
-    "Use a broad-spectrum sunscreen with SPF 30 or higher."
-
-];
-
-let tipIndex = 0;
-
-
-// Change the displayed skincare tip
-function updateSkinTip() {
-
-    document.getElementById("skinTip").textContent =
-        skinTips[tipIndex];
-
-    tipIndex++;
-
-    // Return to the first tip after the last tip
-    if (tipIndex >= skinTips.length) {
-
-        tipIndex = 0;
+        }
 
     }
 
-}
+
+    // Display the first tip immediately
+
+    updateSkinTip();
+
+    // Change the tip every 15 seconds
+
+    setInterval(updateSkinTip, 15000);
 
 
-// Display the first tip immediately
-updateSkinTip();
-
-
-// Change the tip every 15 seconds
-setInterval(updateSkinTip, 15000);
-
-<!--DATE OF BIRTH LIMITS -->
+    // DATE OF BIRTH LIMITS
 
     const today = new Date();
 
     function localDate(date) {
 
         return [
+
             date.getFullYear(),
 
             String(date.getMonth() + 1)
@@ -224,17 +230,23 @@ setInterval(updateSkinTip, 15000);
 
     }
 
+
     const oldest = new Date(
+
         today.getFullYear() - 120,
+
         today.getMonth(),
+
         today.getDate()
+
     );
 
     byId("dob").min = localDate(oldest);
+
     byId("dob").max = localDate(today);
 
 
-/ FETCH API WITH TRY AND CATCH
+    // FETCH API WITH TRY AND CATCH
 
     async function loadStates() {
 
@@ -257,7 +269,8 @@ setInterval(updateSkinTip, 15000);
 
             states.forEach(function (state) {
 
-                const option = document.createElement("option");
+                const option =
+                    document.createElement("option");
 
                 option.value = state.code;
 
@@ -284,7 +297,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ COOKIE FUNCTIONS
+    // COOKIE FUNCTIONS
 
     function setCookie(name, value) {
 
@@ -293,7 +306,9 @@ setInterval(updateSkinTip, 15000);
         ).toUTCString();
 
         const secure =
-            location.protocol === "https:" ? "; Secure" : "";
+            location.protocol === "https:"
+            ? "; Secure"
+            : "";
 
         document.cookie =
             name + "=" + encodeURIComponent(value) +
@@ -338,15 +353,23 @@ setInterval(updateSkinTip, 15000);
 
     function deleteCookie(name) {
 
+        const secure =
+            location.protocol === "https:"
+            ? "; Secure"
+            : "";
+
         document.cookie =
-            name + "=; Max-Age=0; path=/; SameSite=Lax";
+            name +
+            "=; Max-Age=0; path=/; SameSite=Lax" +
+            secure;
 
     }
 
-/ LOCAL STORAGE
+
+    // LOCAL STORAGE
 
     // Only basic non-medical information is saved.
-    // Passwords, ssn, health information,
+    // Passwords, SSNs, health information,
     // dates of birth, and contact details are excluded.
 
     const storageFields = [
@@ -397,10 +420,14 @@ setInterval(updateSkinTip, 15000);
 
         }
 
+
         // Save first name in the cookie
+
         setCookie(cookieName, firstName);
 
-        // Save the other permitted fields in local storage
+
+        // Save permitted fields in local storage
+
         const patientData = {
 
             firstName: firstName,
@@ -409,17 +436,22 @@ setInterval(updateSkinTip, 15000);
 
         };
 
+
         storageFields.forEach(function (id) {
 
             patientData[id] = byId(id).value;
 
         });
 
+
         try {
 
             localStorage.setItem(
+
                 storageKey,
+
                 JSON.stringify(patientData)
+
             );
 
         } catch (error) {
@@ -449,7 +481,10 @@ setInterval(updateSkinTip, 15000);
 
             const patientData = JSON.parse(savedData);
 
+
             // Check that saved data belongs to this user
+            // and has not expired
+
             if (
 
                 patientData.firstName !== firstName ||
@@ -466,6 +501,7 @@ setInterval(updateSkinTip, 15000);
 
             }
 
+
             storageFields.forEach(function (id) {
 
                 if (typeof patientData[id] === "string") {
@@ -475,6 +511,7 @@ setInterval(updateSkinTip, 15000);
                 }
 
             });
+
 
             byId("rememberStatus").textContent =
                 "Your previously saved information has been restored.";
@@ -488,7 +525,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ DYNAMIC WELCOME MESSAGE
+    // DYNAMIC WELCOME MESSAGE
 
     function displayWelcome(firstName) {
 
@@ -517,7 +554,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ REMEMBER ME CHECKBOX
+    // REMEMBER ME CHECKBOX
 
     rememberMe.addEventListener("change", function () {
 
@@ -542,19 +579,31 @@ setInterval(updateSkinTip, 15000);
     });
 
 
-/ NEW USER CHECKBOX
+    // NEW USER CHECKBOX
 
     byId("newUser").addEventListener("change", function () {
 
         if (this.checked) {
 
+            // Remove previous user's saved information
+
             removeSavedData();
+
+            // Clear the entire form
 
             form.reset();
 
+            // Display new user greeting
+
             displayWelcome("");
 
+            // Enable Remember Me by default
+
             rememberMe.checked = true;
+
+            // Restart the countdown timer
+
+            restartSession();
 
             byId("rememberStatus").textContent =
                 "Previous user information has been removed. You may now start a new form.";
@@ -564,7 +613,7 @@ setInterval(updateSkinTip, 15000);
     });
 
 
-/ ALL FIELDS TO VALIDATE
+    // ALL FIELDS TO VALIDATE
 
     const ids = [
 
@@ -592,6 +641,7 @@ setInterval(updateSkinTip, 15000);
 
     ];
 
+
     const touched = new Set();
 
     let submitReady = false;
@@ -601,7 +651,7 @@ setInterval(updateSkinTip, 15000);
     const status = byId("formStatus");
 
 
-/ VALIDATION RULES FOR EACH FIELD
+    // VALIDATION RULES FOR EACH FIELD
 
     function messageFor(id) {
 
@@ -615,6 +665,7 @@ setInterval(updateSkinTip, 15000);
 
         }
 
+
         switch (id) {
 
 
@@ -626,9 +677,11 @@ setInterval(updateSkinTip, 15000);
                 if (!value) {
 
                     return required(
+
                         id === "firstName"
                         ? "First name"
                         : "Last name"
+
                     );
 
                 }
@@ -695,7 +748,9 @@ setInterval(updateSkinTip, 15000);
                     date > new Date(
 
                         today.getFullYear(),
+
                         today.getMonth(),
+
                         today.getDate()
 
                     )
@@ -715,7 +770,7 @@ setInterval(updateSkinTip, 15000);
                 return "";
 
 
-            // SSN
+            // SOCIAL SECURITY NUMBER (OPTIONAL)
 
             case "ssn":
 
@@ -1079,9 +1134,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-    // ===================================
     // DISPLAY ERROR MESSAGES
-    // ===================================
 
     function showValidation(id) {
 
@@ -1108,9 +1161,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-    // ===================================
     // HIDE SUBMIT WHEN DATA CHANGES
-    // ===================================
 
     function invalidateApproval() {
 
@@ -1134,7 +1185,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ AUTOMATIC NUMBER FORMATTING
+    // AUTOMATIC NUMBER FORMATTING
 
     function formatDigits(id, chunks, limit) {
 
@@ -1149,6 +1200,7 @@ setInterval(updateSkinTip, 15000);
         let cursor = 0;
 
         let formatted = "";
+
 
         for (const size of chunks) {
 
@@ -1178,13 +1230,15 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ LIVE VALIDATION
+    // LIVE VALIDATION
 
     const fieldIds = ids.filter(id => byId(id));
+
 
     for (const id of fieldIds) {
 
         const field = byId(id);
+
 
         function checkLive() {
 
@@ -1216,6 +1270,17 @@ setInterval(updateSkinTip, 15000);
             if (id === "phone") {
 
                 formatDigits("phone", [3, 3, 4], 10);
+
+            }
+
+
+            // Restrict ZIP code to numbers
+
+            if (id === "zip") {
+
+                field.value = field.value
+                    .replace(/\D/g, "")
+                    .slice(0, 5);
 
             }
 
@@ -1318,7 +1383,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ CHECKBOX AND RADIO VALIDATION
+    // CHECKBOX AND RADIO VALIDATION
 
     for (const name of [
 
@@ -1334,6 +1399,7 @@ setInterval(updateSkinTip, 15000);
             `[name="${name}"]`
 
         );
+
 
         for (const item of options) {
 
@@ -1352,7 +1418,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ VALIDATE ENTIRE FORM
+    // VALIDATE ENTIRE FORM
 
     function validateAll() {
 
@@ -1434,7 +1500,7 @@ setInterval(updateSkinTip, 15000);
     }
 
 
-/ VALIDATE BUTTON
+    // VALIDATE BUTTON
 
     byId("validateBtn").addEventListener(
 
@@ -1445,9 +1511,7 @@ setInterval(updateSkinTip, 15000);
     );
 
 
-    // ===================================
     // SUBMIT BUTTON
-    // ===================================
 
     form.addEventListener("submit", function (event) {
 
@@ -1483,24 +1547,34 @@ setInterval(updateSkinTip, 15000);
     });
 
 
-/ RESET BUTTON
-
+    // RESET BUTTON
 
     form.addEventListener("reset", function () {
+
+        // Immediately disable the Submit button
+
+        submitReady = false;
+
+        submit.hidden = true;
+
+        submit.disabled = true;
+
+
+        // Remove previously saved information
 
         removeSavedData();
 
         displayWelcome("");
 
+
+        // Restart the countdown timer
+
+        restartSession();
+
+
         setTimeout(function () {
 
             touched.clear();
-
-            submitReady = false;
-
-            submit.hidden = true;
-
-            submit.disabled = true;
 
 
             // Reset slider display
@@ -1539,7 +1613,7 @@ setInterval(updateSkinTip, 15000);
     });
 
 
-/ INITIALIZE PAGE AND RETURNING USER
+    // INITIALIZE PAGE AND RETURNING USER
 
     // Load states before restoring saved information
 
@@ -1596,5 +1670,17 @@ setInterval(updateSkinTip, 15000);
         displayWelcome("");
 
     }
+
+
+    // START SESSION COUNTDOWN TIMER
+
+    // Start the timer after the page has finished loading
+    // and the returning user has been identified
+
+    restartSession();
+
+    // Update the countdown every second
+
+    setInterval(updateCountdown, 1000);
 
 });
