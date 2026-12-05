@@ -27,9 +27,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const expirationTime = expirationHours * 60 * 60 * 1000;
 
 
-    // ===================================
-    // TIME-BASED EVENT
-    // ===================================
+ / TIME-BASED EVENT
 
     function updateDateTime() {
 
@@ -48,10 +46,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Update the clock every second
     setInterval(updateDateTime, 1000);
 
-
-    // ===================================
-    // DATE OF BIRTH LIMITS
-    // ===================================
+/ DATE OF BIRTH LIMITS
 
     const today = new Date();
 
@@ -80,9 +75,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     byId("dob").max = localDate(today);
 
 
-    // ===================================
-    // FETCH API WITH TRY AND CATCH
-    // ===================================
+/ FETCH API WITH TRY AND CATCH
 
     async function loadStates() {
 
@@ -132,9 +125,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // COOKIE FUNCTIONS
-    // ===================================
+/ COOKIE FUNCTIONS
 
     function setCookie(name, value) {
 
@@ -193,10 +184,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
-
-    // ===================================
-    // LOCAL STORAGE
-    // ===================================
+/ LOCAL STORAGE
 
     // Only basic non-medical information is saved.
     // Passwords, patient IDs, health information,
@@ -341,9 +329,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // DYNAMIC WELCOME MESSAGE
-    // ===================================
+/ DYNAMIC WELCOME MESSAGE
 
     function displayWelcome(firstName) {
 
@@ -372,9 +358,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // REMEMBER ME CHECKBOX
-    // ===================================
+/ REMEMBER ME CHECKBOX
 
     rememberMe.addEventListener("change", function () {
 
@@ -399,9 +383,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
 
-    // ===================================
-    // NEW USER CHECKBOX
-    // ===================================
+/ NEW USER CHECKBOX
 
     byId("newUser").addEventListener("change", function () {
 
@@ -423,9 +405,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
 
-    // ===================================
-    // ALL FIELDS TO VALIDATE
-    // ===================================
+/ ALL FIELDS TO VALIDATE
 
     const ids = [
 
@@ -462,9 +442,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const status = byId("formStatus");
 
 
-    // ===================================
-    // VALIDATION RULES FOR EACH FIELD
-    // ===================================
+/ VALIDATION RULES FOR EACH FIELD
 
     function messageFor(id) {
 
@@ -997,9 +975,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // AUTOMATIC NUMBER FORMATTING
-    // ===================================
+/ AUTOMATIC NUMBER FORMATTING
 
     function formatDigits(id, chunks, limit) {
 
@@ -1043,9 +1019,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // LIVE VALIDATION
-    // ===================================
+/ LIVE VALIDATION
 
     const fieldIds = ids.filter(id => byId(id));
 
@@ -1185,9 +1159,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // CHECKBOX AND RADIO VALIDATION
-    // ===================================
+/ CHECKBOX AND RADIO VALIDATION
 
     for (const name of [
 
@@ -1221,9 +1193,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // VALIDATE ENTIRE FORM
-    // ===================================
+/ VALIDATE ENTIRE FORM
 
     function validateAll() {
 
@@ -1305,9 +1275,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // ===================================
-    // VALIDATE BUTTON
-    // ===================================
+/ VALIDATE BUTTON
 
     byId("validateBtn").addEventListener(
 
@@ -1356,9 +1324,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
 
-    // ===================================
-    // RESET BUTTON
-    // ===================================
+/ RESET BUTTON
+
 
     form.addEventListener("reset", function () {
 
@@ -1413,9 +1380,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
 
-    // ===================================
-    // INITIALIZE PAGE AND RETURNING USER
-    // ===================================
+/ INITIALIZE PAGE AND RETURNING USER
 
     // Load states before restoring saved information
 
