@@ -482,7 +482,7 @@ button:disabled {
 }
 
 
-/* SESSION COUNTDOWN TIMER *\
+/* SESSION COUNTDOWN TIMER */
 
 #countdown {
     font-weight: bold;
@@ -495,7 +495,7 @@ button:disabled {
 }
 
 
-/* SESSION TIMEOUT POPUP *\
+/* SESSION TIMEOUT POPUP */
 
 .timeout-modal {
     position: fixed;
@@ -537,7 +537,7 @@ button:disabled {
 }
 
 
-/* DYNAMIC SKINCARE CONTENT *\
+/* DYNAMIC SKINCARE CONTENT */
 
 .dynamic-content {
     background-color: #e3d4bf;
