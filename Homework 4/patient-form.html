@@ -50,6 +50,12 @@ Description: Patient registration form for Maré Skin Dermatology.
                 <span id="today"></span>
             </p>
 
+            <!-- SESSION COUNTDOWN TIMER -->
+    <p>
+        Time Remaining:
+        <span id="countdown">10:00</span>
+    </p>
+
             <p id="welcomeMessage" aria-live="polite">
                 Welcome, New User!
             </p>
@@ -77,7 +83,18 @@ Description: Patient registration form for Maré Skin Dermatology.
             Fields marked with * are required.
         </p>
 
+         <!-- DYNAMIC SKINCARE TIPS -->
+    <div class="dynamic-content">
 
+        <h3>Maré Skin Care Tips</h3>
+
+        <p id="skinTip">
+            Remember to apply sunscreen daily to protect your skin.
+        </p>
+
+    </div>
+
+        
         <!-- IFRAME REQUIREMENT -->
         <section class="clinic-information">
 
@@ -878,6 +895,31 @@ Description: Patient registration form for Maré Skin Dermatology.
 
     </div>
 
+    
+<!-- SESSION TIMEOUT POPUP -->
+<div id="timeoutModal" class="timeout-modal" hidden>
+
+    <div class="timeout-content">
+
+        <h2>Session Expiring Soon</h2>
+
+        <p>
+            Your session is about to expire.
+            Would you like more time to complete
+            your patient registration form?
+        </p>
+
+        <button type="button"
+                id="continueSession"
+                class="submit-button">
+
+            Continue Session
+
+        </button>
+
+    </div>
+
+</div>
 </body>
 
 </html>
