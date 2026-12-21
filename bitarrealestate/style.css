@@ -162,7 +162,7 @@ h3 {
     width: 55px;
     height: 55px;
     display: block;
-    background-image: url("assets/logo.webp");
+    background-image: url("logo.webp.png");
     background-size: 132px auto;
     background-repeat: no-repeat;
     background-color: #fff;
@@ -244,7 +244,7 @@ h3 {
             rgba(25,32,28,.53) 43%,
             rgba(20,27,23,.09) 100%
         ),
-        url("assets/hero.webp");
+        url("hero.webp.png");
 
     background-size: cover;
     background-position: center 48%;
