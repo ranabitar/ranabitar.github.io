@@ -1,4 +1,3 @@
-
 /* ========================================
    BITAR REAL ESTATE CONSULTANTS
    MAIN JAVASCRIPT FILE
@@ -11,23 +10,18 @@
 // SELECT HTML ELEMENTS
 // ========================================
 
-const $ = (selector) => document.querySelector(selector);
+const $ = selector => document.querySelector(selector);
 
-const $$ = (selector) =>
-    [...document.querySelectorAll(selector)];
+const $$ = selector => [
+    ...document.querySelectorAll(selector)
+];
 
 const form = $("#search-form");
-
 const price = $("#price");
-
+const priceValue = $("#price-value");
 const grid = $("#property-grid");
-
 const count = $("#results-count");
-
-const clearButton = $("#clear-filters");
-
 const fullSearch = $("#full-search");
-
 const agentLists = $("#agent-listings");
 
 
@@ -51,51 +45,85 @@ const currencies = new Intl.NumberFormat("en-US", {
 const typeLabels = {
 
     house: "Single-family",
-
     townhouse: "Townhouse / condo",
-
     acreage: "Country / acreage"
 
 };
 
 
 // ========================================
-// BUY AND RENT PRICE OPTIONS
+// MAXIMUM PRICE SLIDER OPTIONS
 // ========================================
+
+// The slider uses realistic housing prices.
+// Null represents no maximum price.
 
 const priceOptions = {
 
     buy: [
+
+        100000,
+        150000,
+        200000,
+        250000,
+        300000,
+        350000,
         400000,
+        450000,
+        500000,
+        550000,
         600000,
+        650000,
+        700000,
+        750000,
+        800000,
+        900000,
         1000000,
+        1250000,
+        1500000,
         2000000,
-        4000000
+        2500000,
+        3000000,
+        4000000,
+        5000000,
+        7500000,
+        10000000,
+        null
+
     ],
 
     rent: [
+
+        500,
+        750,
+        1000,
+        1250,
         1500,
+        1750,
         2000,
+        2250,
         2500,
+        2750,
         3000,
+        3500,
         4000,
-        5000
+        4500,
+        5000,
+        6000,
+        7500,
+        10000,
+        15000,
+        20000,
+        null
+
     ]
 
 };
 
 
 // ========================================
-// HAR LINKS
+// OMAR'S HAR LISTING LINKS
 // ========================================
-
-const harSearch = {
-
-    buy: "https://www.har.com/search/single_family_homes",
-
-    rent: "https://www.har.com/rentals"
-
-};
 
 const harAgent = {
 
@@ -106,11 +134,398 @@ const harAgent = {
 };
 
 
-// Default search settings
+// ========================================
+// DEFAULT SETTINGS
+// ========================================
 
-let mode = "buy";
+// The main HAR search and featured property
+// tabs operate independently.
 
-let filters = {};
+let searchMode = "buy";
+
+let listingMode = "buy";
+
+const selectedPrice = {
+
+    buy: null,
+    rent: null
+
+};
+
+
+// ========================================
+// UPDATE MAXIMUM PRICE DISPLAY
+// ========================================
+
+function updatePrice() {
+
+    const values = priceOptions[searchMode];
+
+    const index = Number(price.value);
+
+    const amount = values[index] ?? null;
+
+    selectedPrice[searchMode] = amount;
+
+
+    // Format selected price as dollar amount
+
+    const display = amount === null
+
+        ? "Any price"
+
+        : currencies.format(amount) +
+          (searchMode === "rent" ? "/mo" : "");
+
+
+    // Update the visible amount
+
+    priceValue.textContent = display;
+
+
+    // Accessibility label
+
+    price.setAttribute(
+
+        "aria-valuetext",
+        display
+
+    );
+
+
+    // Update the colored portion of the slider
+
+    price.style.setProperty(
+
+        "--progress",
+
+        (index / (values.length - 1) * 100) + "%"
+
+    );
+
+}
+
+
+// ========================================
+// CONFIGURE BUY OR RENT PRICE SLIDER
+// ========================================
+
+function configureSlider() {
+
+    const values = priceOptions[searchMode];
+
+    price.min = "0";
+
+    price.max = String(values.length - 1);
+
+    price.step = "1";
+
+
+    const index = values.indexOf(
+
+        selectedPrice[searchMode]
+
+    );
+
+
+    price.value = String(
+
+        index < 0
+
+            ? values.length - 1
+
+            : index
+
+    );
+
+    updatePrice();
+
+}
+
+
+// Update the price continuously as the user
+// moves the slider.
+
+price.addEventListener("input", updatePrice);
+
+price.addEventListener("change", updatePrice);
+
+
+// ========================================
+// BUILD A DIRECT HAR SEARCH URL
+// ========================================
+
+const HAR_ORIGIN = "https://www.har.com";
+
+
+// These parameters are based on publicly available
+// HAR search links. Confirm filter behavior in your
+// browser before publishing the website.
+
+function buildHarUrl(mode, criteria = {}) {
+
+    const buying = mode === "buy";
+
+    const query = (criteria.query || "").trim();
+
+    const normalized = query
+
+        .replace(/,\s*(TX|Texas)$/i, "")
+
+        .trim();
+
+
+    // Detect a five-digit ZIP code
+
+    const zip = /^\d{5}$/.test(normalized)
+
+        ? normalized
+
+        : null;
+
+
+    // Choose the correct HAR search page
+
+    const path = zip
+
+        ? (
+
+            buying
+
+                ? "/zipcode_" + zip +
+                  "/realestate/for_sale"
+
+                : "/houses-for-rent-" + zip
+
+        )
+
+        : "/search/dosearch";
+
+
+    const url = new URL(path, HAR_ORIGIN);
+
+
+    // Buy or rent search
+
+    url.searchParams.set(
+
+        "for_sale",
+
+        buying ? "1" : "0"
+
+    );
+
+
+    // Display listing results in list format
+
+    url.searchParams.set("view", "list");
+
+
+
+    // ========================================
+    // LOCATION, ADDRESS OR MLS SEARCH
+    // ========================================
+
+    if (query && !zip) {
+
+        // MLS number
+
+        if (/^(?:MLS\s*#?\s*)?\d{6,12}$/i.test(normalized)) {
+
+            url.searchParams.set(
+
+                "mls_number",
+
+                normalized.replace(
+
+                    /^MLS\s*#?\s*/i,
+
+                    ""
+
+                )
+
+            );
+
+        }
+
+        // Street address
+
+        else if (/\d/.test(normalized)) {
+
+            url.searchParams.set(
+
+                "address",
+
+                query
+
+            );
+
+        }
+
+        // Fort Bend County
+
+        else if (/^fort bend(?: county)?$/i.test(normalized)) {
+
+            url.searchParams.set(
+
+                "fips_code",
+
+                "48157"
+
+            );
+
+        }
+
+        // Harris County
+
+        else if (/^harris county$/i.test(normalized)) {
+
+            url.searchParams.set(
+
+                "fips_code",
+
+                "48201"
+
+            );
+
+        }
+
+        // City
+
+        else {
+
+            url.searchParams.set(
+
+                "city",
+
+                normalized
+
+            );
+
+        }
+
+    }
+
+
+
+    // ========================================
+    // MAXIMUM PRICE FILTER
+    // ========================================
+
+    if (criteria.maxPrice != null) {
+
+        url.searchParams.set(
+
+            buying
+
+                ? "listing_price_max"
+
+                : "lease_price_max",
+
+            String(criteria.maxPrice)
+
+        );
+
+    }
+
+
+
+    // ========================================
+    // BEDROOM FILTER
+    // ========================================
+
+    if (criteria.beds) {
+
+        url.searchParams.set(
+
+            "bedroom_min",
+
+            String(criteria.beds)
+
+        );
+
+    }
+
+
+
+    // ========================================
+    // BATHROOM FILTER
+    // ========================================
+
+    if (criteria.baths) {
+
+        url.searchParams.set(
+
+            "full_bath_min",
+
+            String(criteria.baths)
+
+        );
+
+    }
+
+
+
+    // ========================================
+    // PROPERTY TYPE FILTER
+    // ========================================
+
+    if (buying) {
+
+        const propertyClasses = {
+
+            house: "1",
+
+            townhouse: "2",
+
+            acreage: "5"
+
+        };
+
+
+        if (propertyClasses[criteria.type]) {
+
+            url.searchParams.set(
+
+                "property_class_id",
+
+                propertyClasses[criteria.type]
+
+            );
+
+        }
+
+    }
+
+    else {
+
+        const rentalTypes = {
+
+            house: "SGL",
+
+            townhouse: "THC"
+
+        };
+
+
+        if (rentalTypes[criteria.type]) {
+
+            url.searchParams.set(
+
+                "prop_type",
+
+                rentalTypes[criteria.type]
+
+            );
+
+        }
+
+    }
+
+
+    return url.href;
+
+}
 
 
 // ========================================
@@ -123,11 +538,11 @@ function readFilters() {
 
         query: $("#query").value.trim(),
 
-        maxPrice: Number(price.value) || 0,
+        maxPrice: selectedPrice[searchMode],
 
-        beds: Number($("#beds").value) || 0,
+        beds: $("#beds").value,
 
-        baths: Number($("#baths").value) || 0,
+        baths: $("#baths").value,
 
         type: $("#type").value
 
@@ -137,80 +552,159 @@ function readFilters() {
 
 
 // ========================================
-// NORMALIZE SEARCH TEXT
+// OPEN HAR SEARCH RESULTS
 // ========================================
 
-function normalize(value) {
+function openHar(criteria) {
 
-    return String(value)
+    const searchUrl = buildHarUrl(
 
-        .toLowerCase()
+        searchMode,
 
-        .replace(/[^a-z0-9]+/g, " ")
+        criteria
 
-        .trim();
+    );
+
+
+    window.open(
+
+        searchUrl,
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
 
 }
 
 
 // ========================================
-// CHECK WHETHER A PROPERTY MATCHES
-// THE USER'S SEARCH
+// SEARCH FORM SUBMISSION
 // ========================================
 
-function matches(property, criteria) {
+form.addEventListener("submit", event => {
 
-    const searchable = normalize([
+    event.preventDefault();
 
-        property.address,
+    openHar(readFilters());
 
-        property.city,
-
-        "TX Texas",
-
-        property.zip,
-
-        property.county,
-
-        "County",
-
-        property.mls
-
-    ].join(" "));
+});
 
 
-    const words = normalize(criteria.query || "")
+// ========================================
+// UPDATE ACTIVE TAB STYLING
+// ========================================
 
-        .split(" ")
+function updateTabs(selector, mode) {
 
-        .filter(Boolean);
+    $$(selector).forEach(button => {
+
+        const active = button.dataset.mode === mode;
 
 
-    return property.mode === mode &&
+        button.classList.toggle(
 
-        words.every(word => searchable.includes(word)) &&
+            "active",
 
-        (
-            !criteria.maxPrice ||
-            property.price <= criteria.maxPrice
-        ) &&
+            active
 
-        (
-            !criteria.beds ||
-            property.beds >= criteria.beds
-        ) &&
-
-        (
-            !criteria.baths ||
-            property.baths >= criteria.baths
-        ) &&
-
-        (
-            !criteria.type ||
-            property.type === criteria.type
         );
 
+
+        button.setAttribute(
+
+            "aria-pressed",
+
+            String(active)
+
+        );
+
+    });
+
 }
+
+
+// ========================================
+// SWITCH BETWEEN BUY AND RENT
+// ========================================
+
+function setSearchMode(mode) {
+
+    searchMode = mode;
+
+
+    // Change active search tab
+
+    updateTabs(
+
+        ".tab[data-mode]",
+
+        searchMode
+
+    );
+
+
+    // Adjust price slider for buying or renting
+
+    configureSlider();
+
+
+    // Disable acreage option for rental search
+
+    const acreage = $(
+
+        "#type option[value='acreage']"
+
+    );
+
+    acreage.disabled = searchMode === "rent";
+
+    acreage.hidden = searchMode === "rent";
+
+
+    if (
+
+        searchMode === "rent" &&
+
+        $("#type").value === "acreage"
+
+    ) {
+
+        $("#type").value = "";
+
+    }
+
+
+    // Update unfiltered HAR link
+
+    fullSearch.href = buildHarUrl(searchMode);
+
+
+    // Update search button text
+
+    $(".search-button").textContent =
+
+        searchMode === "buy"
+
+            ? "Search homes"
+
+            : "Search rentals";
+
+}
+
+
+// Buy and Rent buttons on main search bar
+
+$$(".tab[data-mode]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        setSearchMode(button.dataset.mode);
+
+    });
+
+});
 
 
 // ========================================
@@ -221,11 +715,13 @@ function makeElement(tag, className, text) {
 
     const element = document.createElement(tag);
 
+
     if (className) {
 
         element.className = className;
 
     }
+
 
     if (text !== undefined) {
 
@@ -233,13 +729,14 @@ function makeElement(tag, className, text) {
 
     }
 
+
     return element;
 
 }
 
 
 // ========================================
-// CREATE PROPERTY CARDS
+// CREATE FEATURED PROPERTY CARDS
 // ========================================
 
 function makePropertyCard(property) {
@@ -300,6 +797,7 @@ function makePropertyCard(property) {
     );
 
 
+
     // Property type
 
     body.append(
@@ -317,6 +815,7 @@ function makePropertyCard(property) {
     );
 
 
+
     // Property price
 
     body.append(
@@ -330,16 +829,19 @@ function makePropertyCard(property) {
             currencies.format(property.price) +
 
             (
+
                 property.mode === "rent"
 
-                ? " / mo"
+                    ? " / mo"
 
-                : ""
+                    : ""
+
             )
 
         )
 
     );
+
 
 
     // Property address
@@ -359,6 +861,7 @@ function makePropertyCard(property) {
     );
 
 
+
     // City and ZIP code
 
     body.append(
@@ -376,7 +879,8 @@ function makePropertyCard(property) {
     );
 
 
-    // Bedrooms, bathrooms, and square footage
+
+    // Bedrooms, bathrooms and square footage
 
     const specs = makeElement(
 
@@ -394,14 +898,17 @@ function makePropertyCard(property) {
         [property.baths, "Baths"],
 
         [
+
             property.sqft.toLocaleString("en-US"),
 
             "Sq. ft."
+
         ]
 
     ].forEach(([number, label]) => {
 
         const item = makeElement("div");
+
 
         item.append(
 
@@ -411,12 +918,14 @@ function makePropertyCard(property) {
 
         );
 
+
         specs.append(item);
 
     });
 
 
-    // Link to full HAR listing
+
+    // Link to full property listing on HAR
 
     const link = makeElement(
 
@@ -460,40 +969,44 @@ function makePropertyCard(property) {
 
 
 // ========================================
-// DISPLAY SEARCH RESULTS
+// DISPLAY OMAR'S FEATURED PROPERTIES
 // ========================================
 
-function render() {
+// This section remains independent from the
+// main property search.
 
-    const results = window.properties.filter(
+function renderFeatured() {
 
-        property => matches(property, filters)
+    const results = (window.properties || []).filter(
+
+        property => property.mode === listingMode
 
     );
 
 
-    // Remove existing property cards
+    // Remove previous cards
 
     grid.replaceChildren();
 
 
-    // Display number of matching properties
+    // Display number of featured properties
 
     count.textContent = results.length +
 
         (
+
             results.length === 1
 
-            ? " property"
+                ? " featured property"
 
-            : " properties"
+                : " featured properties"
+
         );
 
 
-    clearButton.hidden = !Object.values(filters).some(Boolean);
 
-
-    // Display a message if there are no matching properties
+    // Display a message if featured properties
+    // are unavailable.
 
     if (!results.length) {
 
@@ -514,7 +1027,7 @@ function render() {
 
                 "",
 
-                "No featured listings match your search."
+                "No featured properties to display."
 
             ),
 
@@ -524,7 +1037,7 @@ function render() {
 
                 "",
 
-                "Try different filters, or search the full live inventory on HAR."
+                "Browse current listings on HAR."
 
             )
 
@@ -537,16 +1050,12 @@ function render() {
 
             "button outline",
 
-            mode === "buy"
-
-                ? "Search homes for sale on HAR"
-
-                : "Search rentals on HAR"
+            "Search all on HAR"
 
         );
 
 
-        link.href = harSearch[mode];
+        link.href = buildHarUrl(listingMode);
 
         link.target = "_blank";
 
@@ -557,137 +1066,72 @@ function render() {
 
         grid.append(empty);
 
-    } else {
 
-        results.forEach(property => {
-
-            grid.append(makePropertyCard(property));
-
-        });
+        return;
 
     }
+
+
+
+    // Display each featured property
+
+    results.forEach(property => {
+
+        grid.append(
+
+            makePropertyCard(property)
+
+        );
+
+    });
 
 }
 
 
 // ========================================
-// SWITCH BETWEEN BUY AND RENT
+// FEATURED PROPERTY BUY / RENT TABS
 // ========================================
 
-function setMode(nextMode) {
+function setListingMode(mode) {
 
-    const changed = nextMode !== mode;
-
-    mode = nextMode;
+    listingMode = mode;
 
 
-    // Update price options when the search mode changes
+    updateTabs(
 
-    if (changed) {
+        ".listing-tab[data-mode]",
 
-        price.replaceChildren(
+        listingMode
 
-            new Option("Any price", "")
-
-        );
+    );
 
 
-        priceOptions[mode].forEach(value => {
-
-            price.add(
-
-                new Option(
-
-                    currencies.format(value),
-
-                    String(value)
-
-                )
-
-            );
-
-        });
-
-    }
-
-
-    // Update selected search tab
-
-    $$(".tab[data-mode], .listing-tab[data-mode]")
-
-        .forEach(button => {
-
-            const active = button.dataset.mode === mode;
-
-            button.classList.toggle("active", active);
-
-            button.setAttribute(
-
-                "aria-pressed",
-
-                String(active)
-
-            );
-
-        });
-
-
-    // Update links and search button
-
-    fullSearch.href = harSearch[mode];
-
-
-    $(".search-button").textContent =
-
-        mode === "buy"
-
-            ? "Search homes"
-
-            : "Search rentals";
-
-
-    agentLists.href = harAgent[mode];
+    agentLists.href = harAgent[listingMode];
 
 
     agentLists.textContent =
 
-        mode === "buy"
+        listingMode === "buy"
 
             ? "View all Omar's listings"
 
             : "View all Omar's rentals";
 
 
-    filters = readFilters();
-
-    render();
+    renderFeatured();
 
 }
 
 
-// ========================================
-// CLEAR SEARCH FILTERS
-// ========================================
+$$(".listing-tab[data-mode]").forEach(button => {
 
-function resetFilters() {
+    button.addEventListener("click", () => {
 
-    $("#query").value = "";
+        setListingMode(button.dataset.mode);
 
-    price.value = "";
+    });
 
-    $("#beds").value = "";
-
-    $("#baths").value = "";
-
-    $("#type").value = "";
-
-
-    filters = {};
-
-
-    render();
-
-}
+});
 
 
 // ========================================
@@ -716,59 +1160,12 @@ function jumpTo(id) {
 
 
 // ========================================
-// SEARCH FORM SUBMISSION
-// ========================================
-
-form.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    filters = readFilters();
-
-    render();
-
-    jumpTo("listings");
-
-});
-
-
-// ========================================
-// BUY AND RENT TAB BUTTONS
-// ========================================
-
-$$(".tab[data-mode], .listing-tab[data-mode]")
-
-    .forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            setMode(button.dataset.mode);
-
-        });
-
-    });
-
-
-// ========================================
-// CLEAR FILTERS BUTTON
-// ========================================
-
-clearButton.addEventListener(
-
-    "click",
-
-    resetFilters
-
-);
-
-
-// ========================================
 // NAVIGATION BAR SEARCH LINKS
 // ========================================
 
 $(".nav-search").addEventListener("click", () => {
 
-    setMode("buy");
+    setSearchMode("buy");
 
 });
 
@@ -777,7 +1174,7 @@ $$("[data-nav-mode]").forEach(link => {
 
     link.addEventListener("click", () => {
 
-        setMode(link.dataset.navMode);
+        setSearchMode(link.dataset.navMode);
 
     });
 
@@ -792,7 +1189,7 @@ $$("[data-jump-mode]").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        setMode(button.dataset.jumpMode);
+        setSearchMode(button.dataset.jumpMode);
 
         jumpTo("search");
 
@@ -808,22 +1205,21 @@ $$("[data-jump-mode]").forEach(button => {
 
 
 // ========================================
-// SEARCH BY CITY
+// SERVICE AREA BUTTONS
 // ========================================
+
+// These buttons open HAR directly rather than
+// filtering Omar's personal listings.
 
 $$("[data-city]").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        resetFilters();
+        openHar({
 
-        $("#query").value = button.dataset.city;
+            query: button.dataset.city
 
-        filters = readFilters();
-
-        render();
-
-        jumpTo("listings");
+        });
 
     });
 
@@ -849,6 +1245,7 @@ function closeMenu() {
 
     );
 
+
     menu.setAttribute(
 
         "aria-label",
@@ -856,6 +1253,7 @@ function closeMenu() {
         "Open navigation"
 
     );
+
 
     nav.classList.remove("open");
 
@@ -873,7 +1271,9 @@ menu.addEventListener("click", () => {
 
         closeMenu();
 
-    } else {
+    }
+
+    else {
 
         menu.setAttribute(
 
@@ -883,6 +1283,7 @@ menu.addEventListener("click", () => {
 
         );
 
+
         menu.setAttribute(
 
             "aria-label",
@@ -891,6 +1292,7 @@ menu.addEventListener("click", () => {
 
         );
 
+
         nav.classList.add("open");
 
     }
@@ -898,7 +1300,7 @@ menu.addEventListener("click", () => {
 });
 
 
-// Close mobile menu when a link is selected
+// Close mobile menu when a link is selected.
 
 nav.querySelectorAll("a").forEach(link => {
 
@@ -907,7 +1309,7 @@ nav.querySelectorAll("a").forEach(link => {
 });
 
 
-// Close mobile menu when Escape is pressed
+// Close mobile menu when Escape is pressed.
 
 document.addEventListener("keydown", event => {
 
@@ -931,4 +1333,6 @@ $("#year").textContent = new Date().getFullYear();
 // INITIALIZE WEBSITE
 // ========================================
 
-setMode("buy");
+setSearchMode("buy");
+
+setListingMode("buy");
