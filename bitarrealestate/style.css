@@ -1,8 +1,8 @@
-
 /* ========================================
    BITAR REAL ESTATE CONSULTANTS
    WEBSITE STYLESHEET
    ======================================== */
+
 
 /* BRAND COLORS */
 
@@ -14,7 +14,7 @@
     --paper: #ffffff;
     --soft: #f6f6f3;
     --line: #e2e3df;
-    --shadow: 0 18px 48px rgba(28,32,29,.11);
+    --shadow: 0 18px 48px rgba(28, 32, 29, .11);
     --radius: 8px;
 }
 
@@ -131,7 +131,9 @@ h3 {
 }
 
 
-/* NAVIGATION BAR */
+/* ========================================
+   NAVIGATION BAR
+   ======================================== */
 
 .header {
     background: white;
@@ -229,7 +231,9 @@ h3 {
 }
 
 
-/* HERO SECTION */
+/* ========================================
+   HERO SECTION
+   ======================================== */
 
 .hero {
     min-height: 600px;
@@ -240,9 +244,9 @@ h3 {
     background-image:
         linear-gradient(
             90deg,
-            rgba(21,28,24,.79) 0%,
-            rgba(25,32,28,.53) 43%,
-            rgba(20,27,23,.09) 100%
+            rgba(21, 28, 24, .79) 0%,
+            rgba(25, 32, 28, .53) 43%,
+            rgba(20, 27, 23, .09) 100%
         ),
         url("hero.webp.png");
 
@@ -295,7 +299,9 @@ h3 {
 }
 
 
-/* PROPERTY SEARCH PANEL */
+/* ========================================
+   PROPERTY SEARCH PANEL
+   ======================================== */
 
 .search-panel {
     background: #ffffff;
@@ -346,7 +352,7 @@ h3 {
 
     grid-template-columns:
         minmax(200px, 2.4fr)
-        minmax(115px, 1.1fr)
+        minmax(155px, 1.3fr)
         minmax(68px, .6fr)
         minmax(70px, .6fr)
         minmax(120px, 1.15fr)
@@ -409,7 +415,9 @@ h3 {
 }
 
 
-/* BUTTONS */
+/* ========================================
+   BUTTONS
+   ======================================== */
 
 .button {
     display: inline-flex;
@@ -476,7 +484,9 @@ h3 {
 }
 
 
-/* EXPERIENCE BAR */
+/* ========================================
+   EXPERIENCE BAR
+   ======================================== */
 
 .trust-bar {
     background: #f5f5f2;
@@ -515,7 +525,9 @@ h3 {
 }
 
 
-/* SECTION HEADINGS */
+/* ========================================
+   SECTION HEADINGS
+   ======================================== */
 
 .section-head {
     display: flex;
@@ -531,7 +543,9 @@ h3 {
 }
 
 
-/* FEATURED PROPERTIES */
+/* ========================================
+   FEATURED PROPERTIES
+   ======================================== */
 
 .listing-toolbar {
     display: flex;
@@ -605,7 +619,7 @@ h3 {
 }
 
 .property-card:hover {
-    box-shadow: 0 12px 28px rgba(20,24,22,.09);
+    box-shadow: 0 12px 28px rgba(20, 24, 22, .09);
     transform: translateY(-3px);
 }
 
@@ -707,7 +721,7 @@ h3 {
 }
 
 
-/* EMPTY SEARCH RESULTS */
+/* EMPTY FEATURED PROPERTY RESULTS */
 
 .empty {
     grid-column: 1 / -1;
@@ -723,7 +737,9 @@ h3 {
 }
 
 
-/* ABOUT OMAR SECTION */
+/* ========================================
+   ABOUT OMAR SECTION
+   ======================================== */
 
 .about {
     background: var(--soft);
@@ -794,7 +810,9 @@ h3 {
 }
 
 
-/* REAL ESTATE SERVICES */
+/* ========================================
+   REAL ESTATE SERVICES
+   ======================================== */
 
 .services {
     display: grid;
@@ -839,7 +857,9 @@ h3 {
 }
 
 
-/* SERVICE AREAS */
+/* ========================================
+   SERVICE AREAS
+   ======================================== */
 
 .areas {
     background: #323a36;
@@ -884,7 +904,9 @@ h3 {
 }
 
 
-/* CONTACT SECTION */
+/* ========================================
+   CONTACT SECTION
+   ======================================== */
 
 .contact {
     display: grid;
@@ -944,7 +966,9 @@ h3 {
 }
 
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+   ======================================== */
 
 .footer {
     background: #272d2a;
@@ -999,8 +1023,112 @@ h3 {
 
 
 /* ========================================
+   LIVE MAXIMUM PRICE SLIDER
+   ======================================== */
+
+.price-field {
+    min-width: 0;
+}
+
+.price-slider {
+    height: 48px;
+    padding: 4px 11px 3px;
+    border: 1px solid #d6dad7;
+    border-radius: 5px;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.price-slider output {
+    color: var(--accent-dark);
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.search-field .price-slider input[type="range"] {
+    --progress: 100%;
+
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-height: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+
+
+/* Chrome, Edge and Safari slider track */
+
+.price-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) var(--progress),
+        #e2e3df var(--progress),
+        #e2e3df 100%
+    );
+}
+
+.price-slider input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5.5px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-dark);
+}
+
+
+/* Firefox slider track */
+
+.price-slider input[type="range"]::-moz-range-track {
+    height: 5px;
+    border-radius: 20px;
+    background: #e2e3df;
+}
+
+.price-slider input[type="range"]::-moz-range-progress {
+    height: 5px;
+    border-radius: 20px;
+    background: var(--accent);
+}
+
+.price-slider input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-dark);
+}
+
+.price-slider:focus-within {
+    border-color: var(--accent);
+}
+
+
+/* ========================================
    RESPONSIVE DESIGN
    ======================================== */
+
 
 /* SMALLER DESKTOP SCREENS */
 
@@ -1112,6 +1240,15 @@ h3 {
     .search-field.type,
     .search-button {
         grid-column: span 1;
+    }
+
+    .price-field {
+        grid-column: 1 / -1;
+    }
+
+    .price-slider {
+        height: 58px;
+        padding: 7px 13px;
     }
 
     .trust-inner {
