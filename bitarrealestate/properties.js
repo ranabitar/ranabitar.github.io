@@ -1,4 +1,3 @@
-
 /* ========================================
    BITAR REAL ESTATE CONSULTANTS
    FEATURED PROPERTY DATA
@@ -7,6 +6,10 @@
 // Selected property listings from Omar Bitar's HAR profile.
 // Listing snapshot: December 20, 2026.
 // Update the listings as prices and availability change.
+//
+// This file does NOT control the main HAR search.
+// The main search opens HAR's public property inventory.
+
 
 window.properties = [
 
