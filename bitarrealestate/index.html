@@ -1,838 +1,855 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Bitar Real Estate Consultants. Houston-area real estate guidance from broker Omar Bitar, in real estate since 1997.">
+    <meta name="description"
+          content="Bitar Real Estate Consultants. Houston-area real estate guidance from broker Omar Bitar, in real estate since 1997.">
 
-  <meta name="theme-color" content="#292a29">
+    <meta name="theme-color" content="#292a29">
 
-  <title>Bitar Real Estate Consultants | Omar Bitar</title>
+    <title>Bitar Real Estate Consultants | Omar Bitar</title>
 
-  <link rel="icon" href="logo.webp.png" type="image/webp">
-  <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.webp.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
 
-  <script src="properties.js" defer></script>
-  <script src="script.js" defer></script>
+    <script src="properties.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-  <!-- NAVIGATION BAR -->
+    <!-- ========================================
+         NAVIGATION BAR
+         ======================================== -->
 
-  <header class="header" id="top">
+    <header class="header" id="top">
 
-    <div class="header-inner">
+        <div class="header-inner">
 
-      <a class="brand" href="#top"
-         aria-label="Bitar Real Estate Consultants home">
+            <a class="brand" href="#top"
+               aria-label="Bitar Real Estate Consultants home">
 
-        <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-mark" aria-hidden="true"></span>
 
-        <span class="brand-text">
-          <strong>BITAR</strong>
-          <span>REAL ESTATE CONSULTANTS</span>
-        </span>
+                <span class="brand-text">
+                    <strong>BITAR</strong>
+                    <span>REAL ESTATE CONSULTANTS</span>
+                </span>
 
-      </a>
+            </a>
 
-      <button id="menu-toggle"
-              class="menu-toggle"
-              aria-label="Open navigation"
-              aria-expanded="false"
-              aria-controls="nav">
+            <button id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="nav">
 
-        Menu <span aria-hidden="true">☰</span>
+                Menu <span aria-hidden="true">☰</span>
 
-      </button>
+            </button>
 
-      <nav id="nav" aria-label="Main navigation">
+            <nav id="nav" aria-label="Main navigation">
 
-        <a href="#search" class="nav-search">Buy</a>
-        <a href="#search" data-nav-mode="rent">Rent</a>
-        <a href="#sell">Sell</a>
-        <a href="#about">About Omar</a>
-        <a href="#contact">Contact</a>
+                <a href="#search" class="nav-search">Buy</a>
+                <a href="#search" data-nav-mode="rent">Rent</a>
+                <a href="#sell">Sell</a>
+                <a href="#about">About Omar</a>
+                <a href="#contact">Contact</a>
 
-      </nav>
+            </nav>
 
-      <a class="header-phone" href="tel:+12815616501">
-        <span>Call our office</span>
-        <strong>(281) 561-6501</strong>
-      </a>
-
-    </div>
-
-  </header>
-
-  <main id="main">
-
-    <!-- HOMEPAGE HERO SECTION -->
-
-    <section class="hero" aria-labelledby="hero-title">
-
-      <div class="hero-inner">
-
-        <div class="hero-copy">
-
-          <p class="eyebrow light">
-            <span></span>
-            HOUSTON AREA REAL ESTATE
-          </p>
-
-          <h1 id="hero-title">
-            Your next chapter<br>
-            starts at home.
-          </h1>
-
-          <p class="hero-description">
-            Local insight. Personal service. Real estate
-            experience since 1997. Find the right place
-            with Omar Bitar.
-          </p>
+            <a class="header-phone" href="tel:+12815616501">
+                <span>Call our office</span>
+                <strong>(281) 561-6501</strong>
+            </a>
 
         </div>
 
-        <!-- PROPERTY SEARCH -->
+    </header>
 
-        <div class="search-panel" id="search">
+    <main id="main">
 
-          <div class="search-tabs"
-               aria-label="Property search options">
+        <!-- ========================================
+             HOMEPAGE HERO SECTION
+             ======================================== -->
 
-            <button type="button"
-                    class="tab active"
-                    data-mode="buy"
-                    aria-pressed="true">
-              Buy
-            </button>
+        <section class="hero" aria-labelledby="hero-title">
 
-            <button type="button"
-                    class="tab"
-                    data-mode="rent"
-                    aria-pressed="false">
-              Rent
-            </button>
+            <div class="hero-inner">
 
-            <a href="https://www.har.com/homevalues"
-               target="_blank"
-               rel="noopener">
-              Home value
-            </a>
+                <div class="hero-copy">
 
-            <a href="https://www.har.com/school"
-               target="_blank"
-               rel="noopener">
-              Schools
-            </a>
+                    <p class="eyebrow light">
+                        <span></span>
+                        HOUSTON AREA REAL ESTATE
+                    </p>
 
-          </div>
+                    <h1 id="hero-title">
+                        Your next chapter<br>
+                        starts at home.
+                    </h1>
 
-          <form id="search-form">
+                    <p class="hero-description">
+                        Local insight. Personal service. Real estate
+                        experience since 1997. Find the right place
+                        with Omar Bitar.
+                    </p>
 
-            <div class="search-field">
+                </div>
 
-              <label for="query">
-                Location or property
-              </label>
+                <!-- ========================================
+                     HAR PROPERTY SEARCH
+                     ======================================== -->
 
-              <input id="query"
-                     name="query"
-                     type="search"
-                     placeholder="City, ZIP code, address or MLS #"
-                     autocomplete="off">
+                <div class="search-panel" id="search">
+
+                    <div class="search-tabs"
+                         aria-label="Property search options">
+
+                        <button type="button"
+                                class="tab active"
+                                data-mode="buy"
+                                aria-pressed="true">
+                            Buy
+                        </button>
+
+                        <button type="button"
+                                class="tab"
+                                data-mode="rent"
+                                aria-pressed="false">
+                            Rent
+                        </button>
+
+                        <a href="https://www.har.com/homevalues"
+                           target="_blank"
+                           rel="noopener">
+                            Home value
+                        </a>
+
+                        <a href="https://www.har.com/school"
+                           target="_blank"
+                           rel="noopener">
+                            Schools
+                        </a>
+
+                    </div>
+
+                    <form id="search-form"
+                          action="https://www.har.com/search/dosearch"
+                          method="get"
+                          target="_blank">
+
+                        <!-- Location search -->
+
+                        <div class="search-field">
+
+                            <label for="query">
+                                Location or property
+                            </label>
+
+                            <input id="query"
+                                   name="query"
+                                   type="search"
+                                   placeholder="City, ZIP code, address or MLS #"
+                                   autocomplete="off">
+
+                        </div>
+
+                        <!-- Maximum price slider -->
+
+                        <div class="search-field price-field">
+
+                            <label for="price">Max price</label>
+
+                            <div class="price-slider">
+
+                                <output id="price-value" for="price">
+                                    Any price
+                                </output>
+
+                                <input id="price"
+                                       type="range"
+                                       min="0"
+                                       max="26"
+                                       step="1"
+                                       value="26"
+                                       aria-label="Maximum property price"
+                                       aria-valuetext="Any price">
+
+                            </div>
+
+                        </div>
+
+                        <!-- Bedrooms -->
+
+                        <div class="search-field compact">
+
+                            <label for="beds">Beds</label>
+
+                            <select id="beds" name="beds">
+
+                                <option value="">Any</option>
+                                <option value="1">1+</option>
+                                <option value="2">2+</option>
+                                <option value="3">3+</option>
+                                <option value="4">4+</option>
+                                <option value="5">5+</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Bathrooms -->
+
+                        <div class="search-field compact">
+
+                            <label for="baths">Baths</label>
+
+                            <select id="baths" name="baths">
+
+                                <option value="">Any</option>
+                                <option value="1">1+</option>
+                                <option value="2">2+</option>
+                                <option value="3">3+</option>
+                                <option value="4">4+</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Property type -->
+
+                        <div class="search-field type">
+
+                            <label for="type">Property type</label>
+
+                            <select id="type" name="type">
+
+                                <option value="">All types</option>
+
+                                <option value="house">
+                                    Single-family
+                                </option>
+
+                                <option value="townhouse">
+                                    Townhouse / condo
+                                </option>
+
+                                <option value="acreage">
+                                    Country / acreage
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Search button -->
+
+                        <button class="button primary search-button"
+                                type="submit">
+                            Search on HAR
+                        </button>
+
+                    </form>
+
+                    <noscript>
+                        <p>
+                            Enable JavaScript to use the custom filters,
+                            or <a href="https://www.har.com/search">
+                                search directly on HAR
+                            </a>.
+                        </p>
+                    </noscript>
+
+                    <div class="search-bottom">
+
+                        <span>
+                            Search all available properties on HAR.com.
+                            Results open in a new tab.
+                        </span>
+
+                        <a id="full-search"
+                           href="https://www.har.com/search/dosearch?for_sale=1"
+                           target="_blank"
+                           rel="noopener">
+
+                            Browse HAR without filters
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
-            <div class="search-field">
+        </section>
 
-              <label for="price">Max price</label>
+        <!-- ========================================
+             EXPERIENCE AND SERVICES BAR
+             ======================================== -->
 
-              <select id="price" name="price">
+        <div class="trust-bar">
 
-                <option value="">Any price</option>
-                <option value="400000">$400,000</option>
-                <option value="600000">$600,000</option>
-                <option value="1000000">$1,000,000</option>
-                <option value="2000000">$2,000,000</option>
-                <option value="4000000">$4,000,000</option>
+            <div class="wrap trust-inner">
 
-              </select>
+                <div>
+                    <strong>Since 1997</strong>
+                    <span>Real estate experience</span>
+                </div>
 
-            </div>
+                <div>
+                    <strong>Houston &amp; Fort Bend</strong>
+                    <span>Local market knowledge</span>
+                </div>
 
-            <div class="search-field compact">
+                <div>
+                    <strong>English &amp; Arabic</strong>
+                    <span>Personalized guidance</span>
+                </div>
 
-              <label for="beds">Beds</label>
-
-              <select id="beds" name="beds">
-
-                <option value="">Any</option>
-                <option value="2">2+</option>
-                <option value="3">3+</option>
-                <option value="4">4+</option>
-                <option value="5">5+</option>
-
-              </select>
-
-            </div>
-
-            <div class="search-field compact">
-
-              <label for="baths">Baths</label>
-
-              <select id="baths" name="baths">
-
-                <option value="">Any</option>
-                <option value="1">1+</option>
-                <option value="2">2+</option>
-                <option value="3">3+</option>
-                <option value="4">4+</option>
-
-              </select>
+                <div>
+                    <strong>Buy · Sell · Lease</strong>
+                    <span>Full-service real estate</span>
+                </div>
 
             </div>
 
-            <div class="search-field type">
+        </div>
 
-              <label for="type">Property type</label>
+        <!-- ========================================
+             FEATURED PROPERTIES
+             ======================================== -->
 
-              <select id="type" name="type">
+        <section id="listings"
+                 class="section wrap"
+                 aria-labelledby="listings-title">
 
-                <option value="">All types</option>
+            <div class="section-head">
 
-                <option value="house">
-                  Single-family
-                </option>
+                <div>
 
-                <option value="townhouse">
-                  Townhouse / condo
-                </option>
+                    <p class="eyebrow">
+                        <span></span>
+                        FIND YOUR PROPERTY
+                    </p>
 
-                <option value="acreage">
-                  Country / acreage
-                </option>
+                    <h2 id="listings-title">
+                        Featured properties
+                    </h2>
 
-              </select>
+                    <p>
+                        Explore selected listings from Omar's HAR profile.
+                    </p>
+
+                </div>
+
+                <a class="button outline"
+                   id="agent-listings"
+                   href="https://www.har.com/realestatepro/forsale-by-agent/SOMAR"
+                   target="_blank"
+                   rel="noopener">
+
+                    View all Omar's listings
+
+                </a>
 
             </div>
 
-            <button class="button primary search-button"
-                    type="submit">
-              Search homes
-            </button>
+            <div class="listing-toolbar">
 
-          </form>
+                <div class="listing-tabs"
+                     aria-label="Showing listings">
 
-          <div class="search-bottom">
+                    <button type="button"
+                            class="listing-tab active"
+                            data-mode="buy"
+                            aria-pressed="true">
+
+                        For sale
+
+                    </button>
+
+                    <button type="button"
+                            class="listing-tab"
+                            data-mode="rent"
+                            aria-pressed="false">
+
+                        For rent
+
+                    </button>
+
+                </div>
+
+                <div class="listing-tools">
+
+                    <p id="results-count"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Property cards are generated using JavaScript -->
+
+            <div id="property-grid" class="property-grid"></div>
+
+            <noscript>
+
+                <p>
+                    Enable JavaScript to view featured properties,
+                    or visit
+                    <a href="https://www.har.com/omar-bitar/agent_somar">
+                        Omar's HAR profile
+                    </a>.
+                </p>
+
+            </noscript>
+
+            <p class="listing-note">
+                Featured listing snapshot from HAR, December 20, 2026.
+                Prices, availability and details may change.
+                Open the listing to view current photos and information.
+            </p>
+
+        </section>
+
+        <!-- ========================================
+             ABOUT OMAR BITAR
+             ======================================== -->
+
+        <section class="about section"
+                 id="about"
+                 aria-labelledby="about-title">
+
+            <div class="wrap about-grid">
+
+                <div class="about-visual">
+
+                    <img src="logo.webp.png"
+                         alt="Bitar Real Estate Consultants logo"
+                         loading="lazy"
+                         width="1357"
+                         height="1159">
+
+                    <div class="experience">
+
+                        <strong>1997</strong>
+
+                        <span>
+                            Experience you can count on.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="about-copy">
+
+                    <p class="eyebrow">
+                        <span></span>
+                        MEET YOUR BROKER
+                    </p>
+
+                    <h2 id="about-title">Omar Bitar</h2>
+
+                    <p class="about-subtitle">
+                        Real Estate Broker · Bitar Real Estate Consultants
+                    </p>
+
+                    <p>
+                        I have been in real estate since 1997, helping
+                        clients buy, sell, and lease properties throughout
+                        the Greater Houston area. I understand that every
+                        client has different needs and that real estate is
+                        one of life's most important decisions. My approach
+                        is built on honesty, clear communication, and
+                        personalized service, with guidance at every step
+                        of the process.
+                    </p>
+
+                    <p>
+                        As a real estate broker with Bitar Real Estate
+                        Consultants and a member of the Houston Association
+                        of REALTORS®, I offer services in both English and
+                        Arabic. Whether you are purchasing your first home,
+                        selling a property, or looking for a place to lease,
+                        my goal is to make your experience as smooth and
+                        straightforward as possible while helping you make
+                        confident, informed decisions.
+                    </p>
+
+                    <div class="about-actions">
+
+                        <a class="button primary" href="#contact">
+                            Let's connect
+                        </a>
+
+                        <a class="button outline"
+                           href="https://www.har.com/omar-bitar/agent_somar"
+                           target="_blank"
+                           rel="noopener">
+
+                            View HAR profile
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             REAL ESTATE SERVICES
+             ======================================== -->
+
+        <section class="section wrap"
+                 id="sell"
+                 aria-labelledby="services-title">
+
+            <div class="section-head">
+
+                <div>
+
+                    <p class="eyebrow">
+                        <span></span>
+                        HOW WE CAN HELP
+                    </p>
+
+                    <h2 id="services-title">
+                        For every move in life.
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="services">
+
+                <article class="service">
+
+                    <span class="service-icon"
+                          aria-hidden="true">⌂</span>
+
+                    <h3>Buying a home</h3>
+
+                    <p>
+                        Find homes that fit your needs, explore local
+                        neighborhoods and get support from the first
+                        showing through closing.
+                    </p>
+
+                    <button type="button"
+                            class="text-button"
+                            data-jump-mode="buy">
+
+                        Find a home
+
+                    </button>
+
+                </article>
+
+                <article class="service">
+
+                    <span class="service-icon"
+                          aria-hidden="true">$</span>
+
+                    <h3>Selling your home</h3>
+
+                    <p>
+                        Discuss your home's value, prepare for the
+                        market and build a pricing and selling strategy
+                        that fits your goals.
+                    </p>
+
+                    <a class="text-button"
+                       href="https://www.har.com/homevalues"
+                       target="_blank"
+                       rel="noopener">
+
+                        Explore home values on HAR
+
+                    </a>
+
+                </article>
+
+                <article class="service">
+
+                    <span class="service-icon"
+                          aria-hidden="true">◇</span>
+
+                    <h3>Renting a property</h3>
+
+                    <p>
+                        Explore leasing opportunities and get guidance
+                        through the rental process, from searching
+                        to reviewing the lease.
+                    </p>
+
+                    <button type="button"
+                            class="text-button"
+                            data-jump-mode="rent">
+
+                        Find a rental
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             SERVICE AREAS
+             ======================================== -->
+
+        <section class="areas"
+                 aria-labelledby="areas-title">
+
+            <div class="wrap areas-inner">
+
+                <div>
+
+                    <p class="eyebrow light">
+                        <span></span>
+                        LOCAL KNOWLEDGE
+                    </p>
+
+                    <h2 id="areas-title">
+                        At home in Greater Houston.
+                    </h2>
+
+                    <p>
+                        Start with a community you're interested in,
+                        or let Omar help you explore your options.
+                    </p>
+
+                </div>
+
+                <div class="area-links">
+
+                    <button data-city="Houston" type="button">
+                        Houston
+                    </button>
+
+                    <button data-city="Sugar Land" type="button">
+                        Sugar Land
+                    </button>
+
+                    <button data-city="Richmond" type="button">
+                        Richmond
+                    </button>
+
+                    <button data-city="Katy" type="button">
+                        Katy
+                    </button>
+
+                    <button data-city="Needville" type="button">
+                        Needville
+                    </button>
+
+                    <button data-city="Fort Bend" type="button">
+                        Fort Bend County
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             CONTACT SECTION
+             ======================================== -->
+
+        <section class="section wrap contact"
+                 id="contact"
+                 aria-labelledby="contact-title">
+
+            <div>
+
+                <p class="eyebrow">
+                    <span></span>
+                    GET IN TOUCH
+                </p>
+
+                <h2 id="contact-title">
+                    Let's talk real estate.
+                </h2>
+
+                <p>
+                    Ready to make a move? Contact Omar directly
+                    or schedule an appointment through HAR.
+                </p>
+
+                <div class="contact-actions">
+
+                    <a class="button primary"
+                       href="https://www.har.com/appointment-with-somar"
+                       target="_blank"
+                       rel="noopener">
+
+                        Request an appointment
+
+                    </a>
+
+                    <a class="button outline"
+                       href="https://www.har.com/omar-bitar/agent_somar"
+                       target="_blank"
+                       rel="noopener">
+
+                        Contact on HAR
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <address class="contact-card">
+
+                <p class="contact-name">
+
+                    <strong>Omar Bitar</strong>
+
+                    <span>Real Estate Broker</span>
+
+                </p>
+
+                <div>
+
+                    <span>Office</span>
+
+                    <a href="tel:+12815616501">
+                        (281) 561-6501
+                    </a>
+
+                </div>
+
+                <div>
+
+                    <span>Email</span>
+
+                    <a href="mailto:obitar1@gmail.com">
+                        obitar1@gmail.com
+                    </a>
+
+                </div>
+
+                <div>
+
+                    <span>Office address</span>
+
+                    <p>
+                        14806 Mesita Dr.<br>
+                        Houston, TX 77083
+                    </p>
+
+                </div>
+
+            </address>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+
+    <footer class="footer">
+
+        <div class="wrap footer-main">
+
+            <div>
+
+                <a class="brand footer-brand" href="#top">
+
+                    <span class="brand-text">
+
+                        <strong>BITAR</strong>
+
+                        <span>REAL ESTATE CONSULTANTS</span>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    When experience really counts,<br>
+                    you can count on us.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#search">Property search</a>
+
+                <a href="#about">About Omar</a>
+
+                <a href="#contact">Contact</a>
+
+                <a href="https://www.har.com/omar-bitar/agent_somar"
+                   target="_blank"
+                   rel="noopener">
+
+                    HAR profile
+
+                </a>
+
+            </div>
+
+            <div class="footer-links disclosures">
+
+                <a href="https://www.har.com/mhf/terms/dispBrokerInfo?cid=457456&amp;sitetype=aws"
+                   target="_blank"
+                   rel="noopener">
+
+                    TREC Information About Brokerage Services
+
+                </a>
+
+                <a href="https://content.harstatic.com/pdf/TREC_CPN.pdf"
+                   target="_blank"
+                   rel="noopener">
+
+                    TREC Consumer Protection Notice
+
+                </a>
+
+                <span>Equal Housing Opportunity</span>
+
+            </div>
+
+        </div>
+
+        <div class="wrap footer-bottom">
 
             <span>
-              Search Omar's featured listings or explore
-              all homes on HAR.
+                © <span id="year">2026</span>
+                Bitar Real Estate Consultants
             </span>
-
-            <a id="full-search"
-               href="https://www.har.com/search/single_family_homes"
-               target="_blank"
-               rel="noopener">
-
-              Search all on HAR
-
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- EXPERIENCE AND SERVICES BAR -->
-
-    <div class="trust-bar">
-
-      <div class="wrap trust-inner">
-
-        <div>
-          <strong>Since 1997</strong>
-          <span>Real estate experience</span>
-        </div>
-
-        <div>
-          <strong>Houston &amp; Fort Bend</strong>
-          <span>Local market knowledge</span>
-        </div>
-
-        <div>
-          <strong>English &amp; Arabic</strong>
-          <span>Personalized guidance</span>
-        </div>
-
-        <div>
-          <strong>Buy · Sell · Lease</strong>
-          <span>Full-service real estate</span>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- FEATURED PROPERTIES -->
-
-    <section id="listings"
-             class="section wrap"
-             aria-labelledby="listings-title">
-
-      <div class="section-head">
-
-        <div>
-
-          <p class="eyebrow">
-            <span></span>
-            FIND YOUR PROPERTY
-          </p>
-
-          <h2 id="listings-title">
-            Featured properties
-          </h2>
-
-          <p>
-            Explore selected listings from Omar's HAR profile.
-          </p>
-
-        </div>
-
-        <a class="button outline"
-           id="agent-listings"
-           href="https://www.har.com/realestatepro/forsale-by-agent/SOMAR"
-           target="_blank"
-           rel="noopener">
-
-          View all Omar's listings
-
-        </a>
-
-      </div>
-
-      <div class="listing-toolbar">
-
-        <div class="listing-tabs"
-             aria-label="Showing listings">
-
-          <button type="button"
-                  class="listing-tab active"
-                  data-mode="buy"
-                  aria-pressed="true">
-
-            For sale
-
-          </button>
-
-          <button type="button"
-                  class="listing-tab"
-                  data-mode="rent"
-                  aria-pressed="false">
-
-            For rent
-
-          </button>
-
-        </div>
-
-        <div class="listing-tools">
-
-          <p id="results-count"
-             role="status"
-             aria-live="polite">
-          </p>
-
-          <button id="clear-filters"
-                  type="button"
-                  class="text-button"
-                  hidden>
-
-            Clear filters
-
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- Property cards are generated using JavaScript -->
-
-      <div id="property-grid" class="property-grid"></div>
-
-      <noscript>
-
-        <p>
-          Enable JavaScript to search featured properties,
-          or visit
-          <a href="https://www.har.com/omar-bitar/agent_somar">
-            Omar's HAR profile
-          </a>.
-        </p>
-
-      </noscript>
-
-      <p class="listing-note">
-
-        Featured listing snapshot from HAR, December 20, 2026.
-        Prices, availability and details may change.
-        Open the listing to view current photos and information.
-
-      </p>
-
-    </section>
-
-    <!-- ABOUT OMAR BITAR -->
-
-    <section class="about section"
-             id="about"
-             aria-labelledby="about-title">
-
-      <div class="wrap about-grid">
-
-        <div class="about-visual">
-
-          <img src="logo.webp.png"
-               alt="Bitar Real Estate Consultants logo"
-               loading="lazy"
-               width="1357"
-               height="1159">
-
-          <div class="experience">
-
-            <strong>1997</strong>
 
             <span>
-              Experience you can count on.
+                Listing data: HAR.com · Hero image is illustrative.
             </span>
 
-          </div>
-
         </div>
 
-        <div class="about-copy">
-
-          <p class="eyebrow">
-            <span></span>
-            MEET YOUR BROKER
-          </p>
-
-          <h2 id="about-title">Omar Bitar</h2>
-
-          <p class="about-subtitle">
-
-            Real Estate Broker · Bitar Real Estate Consultants
-
-          </p>
-
-          <p>
-
-            I have been in real estate since 1997, helping
-            clients buy, sell, and lease properties throughout
-            the Greater Houston area. I understand that every
-            client has different needs and that real estate is
-            one of life's most important decisions. My approach
-            is built on honesty, clear communication, and
-            personalized service, with guidance at every step
-            of the process.
-
-          </p>
-
-          <p>
-
-            As a real estate broker with Bitar Real Estate
-            Consultants and a member of the Houston Association
-            of REALTORS®, I offer services in both English and
-            Arabic. Whether you are purchasing your first home,
-            selling a property, or looking for a place to lease,
-            my goal is to make your experience as smooth and
-            straightforward as possible while helping you make
-            confident, informed decisions.
-
-          </p>
-
-          <div class="about-actions">
-
-            <a class="button primary" href="#contact">
-              Let's connect
-            </a>
-
-            <a class="button outline"
-               href="https://www.har.com/omar-bitar/agent_somar"
-               target="_blank"
-               rel="noopener">
-
-              View HAR profile
-
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- REAL ESTATE SERVICES -->
-
-    <section class="section wrap"
-             id="sell"
-             aria-labelledby="services-title">
-
-      <div class="section-head">
-
-        <div>
-
-          <p class="eyebrow">
-            <span></span>
-            HOW WE CAN HELP
-          </p>
-
-          <h2 id="services-title">
-            For every move in life.
-          </h2>
-
-        </div>
-
-      </div>
-
-      <div class="services">
-
-        <article class="service">
-
-          <span class="service-icon"
-                aria-hidden="true">⌂</span>
-
-          <h3>Buying a home</h3>
-
-          <p>
-
-            Find homes that fit your needs, explore local
-            neighborhoods and get support from the first
-            showing through closing.
-
-          </p>
-
-          <button type="button"
-                  class="text-button"
-                  data-jump-mode="buy">
-
-            Find a home
-
-          </button>
-
-        </article>
-
-        <article class="service">
-
-          <span class="service-icon"
-                aria-hidden="true">$</span>
-
-          <h3>Selling your home</h3>
-
-          <p>
-
-            Discuss your home's value, prepare for the
-            market and build a pricing and selling strategy
-            that fits your goals.
-
-          </p>
-
-          <a class="text-button"
-             href="https://www.har.com/homevalues"
-             target="_blank"
-             rel="noopener">
-
-            Explore home values on HAR
-
-          </a>
-
-        </article>
-
-        <article class="service">
-
-          <span class="service-icon"
-                aria-hidden="true">◇</span>
-
-          <h3>Renting a property</h3>
-
-          <p>
-
-            Explore leasing opportunities and get guidance
-            through the rental process, from searching
-            to reviewing the lease.
-
-          </p>
-
-          <button type="button"
-                  class="text-button"
-                  data-jump-mode="rent">
-
-            Find a rental
-
-          </button>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- SERVICE AREAS -->
-
-    <section class="areas"
-             aria-labelledby="areas-title">
-
-      <div class="wrap areas-inner">
-
-        <div>
-
-          <p class="eyebrow light">
-            <span></span>
-            LOCAL KNOWLEDGE
-          </p>
-
-          <h2 id="areas-title">
-            At home in Greater Houston.
-          </h2>
-
-          <p>
-
-            Start with a community you're interested in,
-            or let Omar help you explore your options.
-
-          </p>
-
-        </div>
-
-        <div class="area-links">
-
-          <button data-city="Houston" type="button">
-            Houston
-          </button>
-
-          <button data-city="Sugar Land" type="button">
-            Sugar Land
-          </button>
-
-          <button data-city="Richmond" type="button">
-            Richmond
-          </button>
-
-          <button data-city="Katy" type="button">
-            Katy
-          </button>
-
-          <button data-city="Needville" type="button">
-            Needville
-          </button>
-
-          <button data-city="Fort Bend" type="button">
-            Fort Bend County
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- CONTACT SECTION -->
-
-    <section class="section wrap contact"
-             id="contact"
-             aria-labelledby="contact-title">
-
-      <div>
-
-        <p class="eyebrow">
-          <span></span>
-          GET IN TOUCH
-        </p>
-
-        <h2 id="contact-title">
-          Let's talk real estate.
-        </h2>
-
-        <p>
-
-          Ready to make a move? Contact Omar directly
-          or schedule an appointment through HAR.
-
-        </p>
-
-        <div class="contact-actions">
-
-          <a class="button primary"
-             href="https://www.har.com/appointment-with-somar"
-             target="_blank"
-             rel="noopener">
-
-            Request an appointment
-
-          </a>
-
-          <a class="button outline"
-             href="https://www.har.com/omar-bitar/agent_somar"
-             target="_blank"
-             rel="noopener">
-
-            Contact on HAR
-
-          </a>
-
-        </div>
-
-      </div>
-
-      <address class="contact-card">
-
-        <p class="contact-name">
-
-          <strong>Omar Bitar</strong>
-
-          <span>Real Estate Broker</span>
-
-        </p>
-
-        <!-- OFFICE PHONE NUMBER -->
-
-        <div>
-
-          <span>Office</span>
-
-          <a href="tel:+12815616501">
-            (281) 561-6501
-          </a>
-
-        </div>
-
-        <!-- EMAIL ADDRESS -->
-
-        <div>
-
-          <span>Email</span>
-
-          <a href="mailto:obitar1@gmail.com">
-            obitar1@gmail.com
-          </a>
-
-        </div>
-
-        <!-- OFFICE ADDRESS -->
-
-        <div>
-
-          <span>Office address</span>
-
-          <p>
-            14806 Mesita Dr.<br>
-            Houston, TX 77083
-          </p>
-
-        </div>
-
-      </address>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer class="footer">
-
-    <div class="wrap footer-main">
-
-      <div>
-
-        <a class="brand footer-brand" href="#top">
-
-          <span class="brand-text">
-
-            <strong>BITAR</strong>
-
-            <span>REAL ESTATE CONSULTANTS</span>
-
-          </span>
-
-        </a>
-
-        <p>
-
-          When experience really counts,<br>
-          you can count on us.
-
-        </p>
-
-      </div>
-
-      <div class="footer-links">
-
-        <a href="#search">Property search</a>
-
-        <a href="#about">About Omar</a>
-
-        <a href="#contact">Contact</a>
-
-        <a href="https://www.har.com/omar-bitar/agent_somar"
-           target="_blank"
-           rel="noopener">
-
-          HAR profile
-
-        </a>
-
-      </div>
-
-      <!-- LEGAL DISCLOSURES -->
-
-      <div class="footer-links disclosures">
-
-        <a href="https://www.har.com/mhf/terms/dispBrokerInfo?cid=457456&amp;sitetype=aws"
-           target="_blank"
-           rel="noopener">
-
-          TREC Information About Brokerage Services
-
-        </a>
-
-        <a href="https://content.harstatic.com/pdf/TREC_CPN.pdf"
-           target="_blank"
-           rel="noopener">
-
-          TREC Consumer Protection Notice
-
-        </a>
-
-        <span>Equal Housing Opportunity</span>
-
-      </div>
-
-    </div>
-
-    <div class="wrap footer-bottom">
-
-      <span>
-        © <span id="year">2026</span>
-        Bitar Real Estate Consultants
-      </span>
-
-      <span>
-        Listing data: HAR.com · Hero image is illustrative.
-      </span>
-
-    </div>
-
-  </footer>
+    </footer>
 
 </body>
+
 </html>
